@@ -1,0 +1,344 @@
+.education {
+  background: linear-gradient(180deg, #0a0a0a 0%, #0f0f1a 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.education-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.timeline {
+  position: relative;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.timeline-line {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(180deg, #c084fc, #e879f9, #c084fc);
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 3rem;
+  display: flex;
+  justify-content: flex-end;
+  width: 50%;
+}
+
+.timeline-item:nth-child(even) {
+  align-self: flex-end;
+  margin-left: auto;
+  justify-content: flex-start;
+}
+
+.timeline-icon {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, #c084fc, #e879f9);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0a0a0a;
+  font-size: 1.5rem;
+  z-index: 10;
+  box-shadow: 0 0 20px rgba(192, 132, 252, 0.5);
+}
+
+/* Fix for icon positioning - ensure it's fully visible */
+.timeline-item:nth-child(odd) .timeline-icon {
+  right: -25px;
+}
+
+.timeline-item:nth-child(even) .timeline-icon {
+  left: -25px;
+}
+
+/* Add extra padding to prevent icon cutoff */
+.timeline-item:nth-child(odd) {
+  padding-right: 10px;
+}
+
+.timeline-item:nth-child(even) {
+  padding-left: 10px;
+}
+
+.timeline-content {
+  width: calc(100% - 50px);
+  background: rgba(26, 26, 46, 0.6);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(192, 132, 252, 0.2);
+  border-radius: 16px;
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.timeline-item:nth-child(odd) .timeline-content {
+  margin-right: 30px;
+}
+
+.timeline-item:nth-child(even) .timeline-content {
+  margin-left: 30px;
+}
+
+.timeline-content:hover {
+  transform: scale(1.02);
+  border-color: rgba(192, 132, 252, 0.5);
+  box-shadow: 0 10px 30px rgba(192, 132, 252, 0.2);
+}
+
+.timeline-date {
+  display: inline-block;
+  background: rgba(192, 132, 252, 0.2);
+  padding: 0.25rem 1rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  color: #c084fc;
+  margin-bottom: 0.5rem;
+}
+
+.timeline-content h3 {
+  font-size: 1.3rem;
+  color: #ffffff;
+  margin-bottom: 0.25rem;
+}
+
+.timeline-content h4 {
+  font-size: 0.95rem;
+  color: #c084fc;
+  margin-bottom: 0.5rem;
+}
+
+.timeline-grade {
+  background: rgba(192, 132, 252, 0.1);
+  padding: 0.25rem 0.75rem;
+  border-radius: 8px;
+  display: inline-block;
+  font-size: 0.85rem;
+  margin: 0.5rem 0;
+}
+
+.timeline-achievements {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.achievement-badge {
+  background: rgba(192, 132, 252, 0.15);
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: #e879f9;
+}
+
+.certificate-preview {
+  margin-top: 1rem;
+}
+
+.certificate-thumbnail {
+  position: relative;
+  width: 100%;
+  height: 150px;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.certificate-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.certificate-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  color: #c084fc;
+}
+
+.certificate-thumbnail:hover .certificate-overlay {
+  opacity: 1;
+}
+
+/* Certificate Modal */
+.cert-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.95);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  animation: fadeIn 0.3s ease;
+}
+
+.cert-modal-content {
+  background: #1a1a2e;
+  border-radius: 20px;
+  max-width: 800px;
+  width: 100%;
+  max-height: 90vh;
+  overflow: auto;
+  padding: 1.5rem;
+  position: relative;
+  border: 1px solid rgba(192, 132, 252, 0.3);
+}
+
+.cert-modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: rgba(192, 132, 252, 0.2);
+  border: none;
+  color: #fff;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: all 0.3s ease;
+}
+
+.cert-modal-close:hover {
+  background: #c084fc;
+  color: #0a0a0a;
+}
+
+.cert-modal-content h3 {
+  color: #ffffff;
+  margin-bottom: 1rem;
+  padding-right: 2rem;
+}
+
+.cert-modal-issuer {
+  color: #c084fc;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.cert-modal-image-container {
+  width: 100%;
+  max-height: 60vh;
+  overflow: auto;
+  border-radius: 12px;
+  background: #0a0a0a;
+  margin-bottom: 1rem;
+}
+
+.cert-modal-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+}
+
+.cert-modal-description {
+  color: #b0b0b0;
+  line-height: 1.6;
+  font-size: 0.9rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(192, 132, 252, 0.2);
+}
+
+.cert-iframe {
+  width: 100%;
+  height: 500px;
+  border: none;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+}
+
+.cert-download-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, #c084fc, #e879f9);
+  color: #0a0a0a;
+  padding: 0.75rem 1.5rem;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.cert-download-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(192, 132, 252, 0.3);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Fix for mobile responsiveness */
+@media (max-width: 768px) {
+  .timeline-line {
+    left: 20px;
+  }
+  
+  .timeline-item {
+    width: 100%;
+    justify-content: flex-start;
+    padding-left: 50px !important;
+    padding-right: 0 !important;
+  }
+  
+  .timeline-item:nth-child(even) {
+    margin-left: 0;
+  }
+  
+  .timeline-item:nth-child(odd) .timeline-icon,
+  .timeline-item:nth-child(even) .timeline-icon {
+    left: -25px;
+    right: auto;
+  }
+  
+  .timeline-item:nth-child(odd) .timeline-content,
+  .timeline-item:nth-child(even) .timeline-content {
+    margin-left: 30px;
+    margin-right: 0;
+  }
+  
+  .cert-modal-content {
+    padding: 1rem;
+  }
+  
+  .cert-iframe {
+    height: 350px;
+  }
+}
